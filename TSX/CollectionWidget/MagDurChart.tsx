@@ -256,7 +256,7 @@ const MagDurChart: EventWidget.ICollectionWidget<ISettings, OpenXDA.Types.EventS
                     <div className="alert alert-primary">
                         {data?.length === props.Settings.ChartLimit ?
                             `Only the first ${props.Settings.ChartLimit}  chronological results are shown - please narrow your search or increase the number of results in the application settings.` :
-                            `{${data?.length ?? 0} results`
+                            `${data?.length ?? 0} results`
                         }
                     </div> 
                 </div>

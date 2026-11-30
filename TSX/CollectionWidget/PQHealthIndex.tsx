@@ -301,20 +301,26 @@ const PQHealthIndex: EventWidget.ICollectionWidget<ISettings> = {
                     <div className="row h-100" style={{ display: 'flex', overflow: 'hidden', flexDirection: "row" }}>
                         <div className="col-6 m-0 h-100" style={{ display: 'flex', overflow: 'hidden', flexDirection: "column" }}>
                             <div className="row">
-                                <button className="btn btn-sm btn-info" onClick={() =>setShowModal(true)}>
-                                    {`Search Sites (${sites.IDs.length} selected)`}
-                                </button>
+                                <div className="col">
+                                    <button className="btn btn-sm btn-info" onClick={() =>setShowModal(true)}>
+                                        {`Search Sites (${sites.IDs.length} selected)`}
+                                    </button>
+                                </div>
                             </div>
                             {status === 'error' ?
-                                <div className="row" style={{ padding: "5px 0 0 0" }}>
-                                    <Alert Class='alert-danger'>Error retrieving index data.</Alert>
-                                </div> :
+                                <div className="col">
+                                    <div className="row" style={{ padding: "5px 0 0 0" }}>
+                                        <Alert Class='alert-danger'>Error retrieving index data.</Alert>
+                                    </div> 
+                                </div>:
                                 <></>
                             }
                             {sites.IDs.length === 0 ?
-                                <div className="row" style={{ padding: "5px 0 0 0" }}>
-                                    <Alert Class='alert-info'>Select sites to get started.</Alert>
-                                </div> :
+                                <div className="col">
+                                    <div className="row" style={{ padding: "5px 0 0 0" }}>
+                                        <Alert Class='alert-info'>Select sites to get started.</Alert>
+                                    </div> 
+                                </div>:
                                 <></>
                             }
                             <div className="row" style={{ flex: 1, overflow: 'hidden' }} ref={spiderRef}>
@@ -418,7 +424,14 @@ const PQHealthIndex: EventWidget.ICollectionWidget<ISettings> = {
                     </div>
                 </div>
                 <Modal Title={'Select PQ Sites'} CallBack={() => setShowModal(false)} Show={showModal} Size='lg' ShowCancel={false} ShowConfirm={false} ShowX={true}>
-                    <MultiSearchableSelect<ISiteSearch> Label="Meters" AllowCustom={false} Search={searchMeters} Record={sites} Field={"Labels"}
+                    <MultiSearchableSelect<ISiteSearch> 
+                    Label="Meters"
+                     AllowCustom={false}
+                      Search={searchMeters}
+                       Record={sites} 
+                       Field={"Labels"}
+                           Style={{ width: '100%' }}
+                        BtnStyle={{ display: 'flex', paddingLeft: 0, alignItems: 'center' }}
                         Setter={(_obj, i, opt) => {
                             const newIds = [...sites.IDs];
                             const newLabels = [...sites.Labels];
