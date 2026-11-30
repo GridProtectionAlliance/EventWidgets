@@ -418,7 +418,14 @@ const PQHealthIndex: EventWidget.ICollectionWidget<ISettings> = {
                     </div>
                 </div>
                 <Modal Title={'Select PQ Sites'} CallBack={() => setShowModal(false)} Show={showModal} Size='lg' ShowCancel={false} ShowConfirm={false} ShowX={true}>
-                    <MultiSearchableSelect<ISiteSearch> Label="Meters" AllowCustom={false} Search={searchMeters} Record={sites} Field={"Labels"}
+                    <MultiSearchableSelect<ISiteSearch> 
+                    Label="Meters"
+                     AllowCustom={false}
+                      Search={searchMeters}
+                       Record={sites} 
+                       Field={"Labels"}
+                           Style={{ width: '100%' }}
+                        BtnStyle={{ display: 'flex', paddingLeft: 0, alignItems: 'center' }}
                         Setter={(_obj, i, opt) => {
                             const newIds = [...sites.IDs];
                             const newLabels = [...sites.Labels];
